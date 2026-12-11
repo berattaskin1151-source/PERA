@@ -1,0 +1,6 @@
+{
+  "name": "Pera AI",
+  "description": "Web erişimli, dosya analizi yapabilen ve kişiselleştirilmiş öneriler sunan modern Android yapay zeka asistanı.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

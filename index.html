@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Pera AI — Web Erişimli Akıllı Asistan</title>
+    <meta name="description" content="Web erişimli, dosya analizi yapabilen ve kişiselleştirilmiş öneriler sunan modern Android yapay zeka asistanı." />
+    <meta property="og:title" content="Pera AI — Web Erişimli Akıllı Asistan" />
+    <meta property="og:description" content="Web erişimli, dosya analizi yapabilen ve kişiselleştirilmiş öneriler sunan modern Android yapay zeka asistanı." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" id="pera-theme-color" content="#F7F9FF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Pera" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        if (localStorage.getItem("pera_theme_v1") === "dark") {
+          document.documentElement.classList.add("dark");
+          var tc = document.getElementById("pera-theme-color");
+          if (tc) tc.setAttribute("content", "#0B0F1D");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#F7F9FF] text-slate-900 antialiased selection:bg-[#0066FF]/15 selection:text-[#0066FF] dark:bg-[#070A14] dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

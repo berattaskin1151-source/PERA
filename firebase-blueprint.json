@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and personalization preferences for Pera.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in Pera.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified user email address (PII, owner-only).",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "description": "User focus or role description.",
+          "maxLength": 120
+        },
+        "interests": {
+          "type": "array",
+          "description": "List of user interest topics (max 20)."
+        },
+        "tone": {
+          "type": "string",
+          "description": "Preferred response tone.",
+          "maxLength": 80
+        },
+        "voiceName": {
+          "type": "string",
+          "description": "Preferred Pera voice name.",
+          "enum": ["Kore", "Zephyr", "Puck", "Charon", "Fenrir"],
+          "maxLength": 20
+        },
+        "speechSpeed": {
+          "type": "number",
+          "description": "Preferred speech playback rate between 0.5 and 2.0."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "role",
+        "interests",
+        "tone",
+        "voiceName",
+        "speechSpeed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "User private conversation thread synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Session document identifier.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the session owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the chat session.",
+          "maxLength": 120
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the session is pinned to top."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the session is archived."
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "Whether the session is protected against deletion."
+        },
+        "projectName": {
+          "type": "string",
+          "description": "Optional project folder name.",
+          "maxLength": 60
+        },
+        "messages": {
+          "type": "array",
+          "description": "Bounded array of chat messages without binary attachments."
+        },
+        "lastUpdatedAt": {
+          "type": "number",
+          "description": "Client display timestamp in milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "pinned",
+        "archived",
+        "locked",
+        "projectName",
+        "messages",
+        "lastUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and personalization settings, strictly restricted to the owning verified user."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Private chat sessions owned by the parent user document."
+    }
+  }
+}
